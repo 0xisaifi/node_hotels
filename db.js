@@ -1,8 +1,11 @@
 const mongoose = require('mongoose')
+require('dotenv').config();
 
 // define a mongodb connection url
-const mongoURL = "mongodb://127.0.0.1:27017/myappdb"
- // it has admin db
+// const mongoURL = "mongodb://127.0.0.1:27017/myappdb"  // - local 
+const mongoURL = process.env.MONGODB_URL// mongo db connection
+
+// it has admin db
 
 mongoose.connect(mongoURL)
 
@@ -11,7 +14,7 @@ mongoose.connect(mongoURL)
 const db = mongoose.connection;
 
 //  define event listeners for db connections
-db.on('connected', ()=>{
+db.on('connected', () => {
     console.log('Connected to mongodb server succesfully.');
 })
 
@@ -20,7 +23,7 @@ db.on('error', (error) => {
 });
 
 
-db.on('disconnected', ()=>{
+db.on('disconnected', () => {
     console.log('Disconnected db');
 })
 
